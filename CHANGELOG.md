@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Název souboru PDF podle jazyka faktury.** Vygenerované PDF vydaného dokladu dostane název souboru podle jazyka faktury: anglické doklady nově `Invoice-…` (resp. `CreditNote-…`, `Cancellation-…`, `TaxDocument-…`) místo dosavadních českých názvů (`Faktura-…`, `Dobropis-…`, `Storno-…`, `DanovyDoklad-…`); české faktury zůstávají beze změny. Obsah PDF se podle pole `language` přepínal už dřív — sjednocuje se tak i název přílohy v e-mailu a při stažení. Zálohové faktury (`Proforma-…`) mají v obou jazycích stejný název.
+
 ## [4.44.0] — 2026-07-02
 
 ### Added

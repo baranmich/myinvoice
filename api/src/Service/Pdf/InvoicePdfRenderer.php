@@ -683,12 +683,15 @@ final class InvoicePdfRenderer
         // se sice už validuje na vstupu ImportService::processOne, ale tady je to
         // belt-and-braces pro případ legacy řádků v DB nebo jiných cest vstupu).
         $vs = preg_replace('/[^A-Za-z0-9_-]/', '_', (string) $vs);
+        // Filename prefix respektuje jazyk faktury: EN doklady dostanou anglický
+        // název souboru (Invoice-…) stejně jako mají anglický obsah PDF.
+        $lang = ($invoice['language'] ?? 'cs') === 'en' ? 'en' : 'cs';
         $type = match ($invoice['invoice_type']) {
             'proforma'     => 'Proforma',
-            'credit_note'  => 'Dobropis',
-            'cancellation' => 'Storno',
-            'tax_document' => 'DanovyDoklad',
-            default        => 'Faktura',
+            'credit_note'  => $lang === 'en' ? 'CreditNote' : 'Dobropis',
+            'cancellation' => $lang === 'en' ? 'Cancellation' : 'Storno',
+            'tax_document' => $lang === 'en' ? 'TaxDocument' : 'DanovyDoklad',
+            default        => $lang === 'en' ? 'Invoice' : 'Faktura',
         };
         return "$dir/$type-$vs.pdf";
     }
